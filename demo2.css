@@ -1,0 +1,118 @@
+/* "זוהר אודיו - דוגמה 2" (29.11; תיקונים 29.11 לילה): רק מה שנוסף לדף המקורי "זוהר בגרסא" - כפתור השמע העגול,
+   החלונית הצרה שבשוליים, הסימון בטקסט. כל השמות מתחילים ב-za- / zg- כדי לא להתנגש בעיצוב של הדף המקורי.
+   הצבע: הבורדו של הדף המקורי (--accent, #8C2B2B), הצבע הבולט ביותר בו (כותרות המאמרים ואותיות הפסוקים). */
+:root { --za-c: var(--accent, #8C2B2B); --za-w: 150px; --za-sheet: 0px; }
+.za-btn, .za-strip, .za-panel, .za-panel button, .za-panel select, .za-hint, .za-listen-menu, .za-listen-menu button, .za-gpage, .za-gpage button {
+  font-family: var(--sans, "Heebo", "Segoe UI", Arial, sans-serif); box-sizing: border-box; }
+/* הכפתור: עגול, 64 פיקסלים במחשב ו-56 בטלפון, עם סמל לבן במרכז */
+.za-btn { position: fixed; left: 18px; bottom: 54px; z-index: 62; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--za-c); box-shadow: 0 3px 12px rgba(60, 15, 15, .35); display: flex; align-items: center; justify-content: center; }
+.za-btn:hover { filter: brightness(1.12); }
+.za-btn:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.za-btn svg { width: 34px; height: 34px; fill: #fff; display: block; }
+.za-btn .za-i-pause, .za-btn.za-playing .za-i-play { display: none; }
+.za-btn.za-playing .za-i-pause { display: block; }
+.za-hint { position: fixed; left: 8px; bottom: 126px; z-index: 49; width: 86px; font-size: 11px; line-height: 1.35; color: var(--ink2, #5b6373);
+  background: var(--card, #fff); border: 1px solid var(--line, #e4e1d8); border-radius: 8px; padding: 5px 7px; }
+.za-hint[hidden], .za-strip[hidden], .za-panel[hidden], .za-gpage[hidden] { display: none; }
+.za-strip { position: fixed; left: 0; top: 30%; height: 120px; width: 20px; z-index: 55; padding: 0; cursor: pointer; writing-mode: vertical-rl; font-size: 11.5px;
+  background: var(--card, #fff); color: var(--za-c); border: 1px solid var(--line, #e4e1d8); border-left: 0; border-radius: 0 9px 9px 0; box-shadow: 1px 0 6px rgba(0,0,0,.10); }
+/* החלונית: צרה (150 פיקסלים), בשוליים הריקים שמשמאל לטקסט, מתחת לסרגל העליון של הדף */
+.za-panel { position: fixed; left: 6px; top: 42px; width: var(--za-w); max-height: calc(100vh - 42px - 128px); z-index: 60; overflow: auto; padding: 7px 8px 8px; direction: rtl;
+  background: var(--card, #fff); color: var(--ink, #1d2433); border: 1px solid var(--line, #e4e1d8); border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.10);
+  font-family: var(--sans, "Heebo", "Segoe UI", Arial, sans-serif); font-size: 12px; line-height: 1.35; display: flex; flex-direction: column; gap: 6px; }
+.za-panel button, .za-gpage button, .za-listen-menu button { font-size: 11.5px; cursor: pointer; background: #fff; color: inherit; border: 1px solid var(--line, #e4e1d8); border-radius: 7px; padding: 2px 6px; min-height: 24px; line-height: 1.25; }
+.za-panel button:hover { border-color: var(--za-c); }
+.za-panel button:disabled { opacity: .5; cursor: default; }
+.za-head { display: flex; align-items: center; justify-content: space-between; }
+.za-head b { font-size: 13px; color: var(--za-c); }
+.za-tip { font-size: 10.5px; color: var(--ink2, #5b6373); line-height: 1.3; }
+.za-player { display: flex; flex-direction: column; gap: 5px; border-top: 1px solid var(--line, #e4e1d8); border-bottom: 1px solid var(--line, #e4e1d8); padding: 6px 0; }
+.za-now { text-align: center; font-size: 10.5px; color: var(--ink2, #5b6373); line-height: 1.3; }
+.za-now b { color: var(--ink, #1d2433); }
+.za-now .sep { display: none; }
+.za-transport { display: grid; grid-template-columns: 1fr 34px 1fr; gap: 4px; align-items: center; }
+.za-panel .za-play { min-height: 30px; padding: 0; font-size: 13px; background: var(--za-c); border-color: var(--za-c); color: #fff; border-radius: 50%; width: 30px; height: 30px; justify-self: center; }
+.za-panel .za-nav { font-size: 10.5px; padding: 2px 2px; }
+.za-progress { height: 6px; background: var(--line, #e4e1d8); border-radius: 4px; position: relative; cursor: pointer; touch-action: none; direction: ltr; margin: 2px 4px; }
+.za-progress > div { height: 100%; width: 0; background: var(--za-c); border-radius: 4px; transition: width .2s linear; position: relative; }
+.za-progress > div::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--za-c); box-shadow: 0 0 0 2px #fff; }
+.za-progress.za-drag > div { transition: none; }
+.za-msg { font-size: 10.5px; color: var(--za-c); text-align: center; }
+.za-msg:empty, .za-notice:empty { display: none; }
+.za-settings { display: flex; flex-direction: column; gap: 4px; }
+.za-ctl { display: flex; align-items: center; gap: 4px; margin: 0; }
+.za-lbl { flex: 0 0 38px; font-size: 10.5px; color: var(--ink2, #5b6373); }
+.za-panel select.za-select { flex: 1 1 0; min-width: 0; width: 100%; font-size: 11.5px; height: 24px; border: 1px solid var(--line, #e4e1d8); border-radius: 7px; background: #fff; color: inherit; padding: 0 2px; }
+.za-switch { cursor: pointer; user-select: none; }
+.za-switch input { appearance: none; -webkit-appearance: none; width: 30px; height: 17px; border-radius: 999px; background: #d9d4c7; position: relative; cursor: pointer; margin: 0; transition: background .15s; flex: 0 0 auto; }
+.za-switch input::after { content: ""; position: absolute; top: 2px; right: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: right .15s; }
+.za-switch input:checked { background: var(--za-c); }
+.za-switch input:checked::after { right: 15px; }
+.za-yn { color: var(--ink2, #5b6373); font-size: 10.5px; }
+.za-notice { font-size: 10.5px; color: var(--za-c); }
+.za-small-btn { width: 100%; text-align: center; }
+.za-small-btn small { display: block; font-size: 9.5px; color: var(--ink2, #5b6373); }
+.za-more > summary { cursor: pointer; font-size: 10.5px; color: var(--ink2, #5b6373); padding: 2px 0; }
+.za-more[open] { display: flex; flex-direction: column; gap: 4px; }
+.za-listen-btn .za-t { font-weight: 600; }
+.za-listen-btn .za-t::after { content: " ▾"; }
+.za-cur-l { display: block; font-size: 9.5px; color: var(--ink2, #5b6373); }
+.za-cur-l .za-nm { display: inline; }
+.za-listen-menu { position: fixed; z-index: 70; display: none; overflow: auto; width: 260px; max-width: calc(100vw - 16px); padding: 6px; direction: rtl;
+  background: var(--card, #fff); color: var(--ink, #1d2433); border: 1px solid var(--line, #e4e1d8); border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.22); font-size: 13px; }
+.za-listen-menu.za-open { display: block; }
+.za-listen-rows { display: flex; flex-direction: column; gap: 2px; }
+.za-listen-menu .za-listen-rows button { display: flex; align-items: center; gap: 8px; border: 0; text-align: start; width: 100%; background: transparent; font-size: 13px; min-height: 30px; }
+.za-listen-menu .za-listen-rows button[aria-pressed="true"] { background: var(--za-c); color: #fff; }
+.za-listen-hint { display: block; font-size: 11px; color: var(--ink2, #5b6373); padding: 6px 8px 2px; border-top: 1px dashed var(--line, #e4e1d8); margin-top: 4px; }
+.za-engine { font-size: 9.5px; color: #9a9a9a; text-align: center; }
+.za-panel .za-engine button { font: inherit; color: inherit; background: none; border: 0; padding: 0 2px; min-height: 0; text-decoration: underline dotted; }
+.za-panel .za-engine button[aria-pressed="true"] { color: #555; font-weight: 700; text-decoration: none; cursor: default; }
+.za-ver { font-size: 9.5px; color: #b0aa9c; text-align: center; }
+/* בתוך הטקסט של הדף המקורי: סימון עדין של המשפט שמושמע, ווי של "ההספק שלי". שום דבר לא זז. */
+.za-sent { cursor: pointer; }
+.za-sent.za-on { background: rgba(140, 43, 43, .10); box-shadow: 0 0 0 3px rgba(140, 43, 43, .10); border-radius: 3px; }
+.za-mark { display: none; align-items: center; justify-content: center; width: 14px; height: 14px; border-radius: 50%; font-family: Arial, sans-serif; font-size: 9px; font-weight: 700; line-height: 1; vertical-align: middle; margin-inline-start: 6px; -webkit-text-fill-color: initial; }
+.za-ptitle { position: relative; }
+.za-ptitle > .za-mark { position: absolute; inset-inline-end: 8px; top: 50%; margin: -7px 0 0; }      /* out of the line: the title does not move */
+.maamar-head .t { position: relative; }
+.maamar-head .t > .za-mark { position: absolute; inset-inline-start: 100%; top: 50%; margin: -7px 0 0; margin-inline-start: 6px; }      /* beside the heading: it stays centred */
+.za-mark.za-done { display: inline-flex; background: #2f6b3a; color: #fff; }
+.za-mark.za-half { display: inline-flex; background: linear-gradient(90deg, transparent 50%, #d9bf7a 50%); border: 1px solid #b8912f; }
+/* הדף "ההספק שלי" */
+.za-gpage { position: fixed; inset: 0; z-index: 80; background: rgba(29,36,51,.45); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 12px; overflow: auto; direction: rtl; font-size: 14px; }
+.za-gpage button { font-size: 13px; min-height: 30px; padding: 4px 10px; }
+.zg-box { background: var(--card, #fff); color: var(--ink, #1d2433); border: 1px solid var(--line, #e4e1d8); border-radius: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.3); width: 100%; max-width: 500px; padding: 16px 20px 18px; }
+.zg-head { display: flex; align-items: center; justify-content: space-between; }
+.zg-head h2 { margin: 0; font-size: 20px; color: var(--za-c); }
+.zg-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0; }
+.zg-num { border: 1px solid var(--line, #e4e1d8); border-radius: 10px; padding: 7px 9px; text-align: center; background: var(--scrim, #f6f1e6); }
+.zg-num b { display: block; font-size: 20px; color: var(--za-c); line-height: 1.3; }
+.zg-num span { font-size: 12.5px; color: var(--ink2, #5b6373); }
+.zg-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.zg-list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line, #e4e1d8); }
+.zg-list li .za-mark { display: inline-flex; margin: 0; flex: 0 0 auto; }
+.zg-list li .za-mark:not(.za-done):not(.za-half) { border: 1px solid var(--line, #e4e1d8); }
+.zg-list li small { margin-inline-start: auto; color: var(--ink2, #5b6373); font-size: 12px; white-space: nowrap; }
+.zg-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.zg-foot small { color: var(--ink2, #5b6373); font-size: 11.5px; }
+.za-gpage .zg-reset { color: #8a2b2b; border-color: #d9b7b7; white-space: nowrap; }
+/* טלפון: הכפתור 56 פיקסלים; החלונית נפתחת מלמטה כפס של עד שליש מהמסך, והטקסט נגלל מעליה (demo2.js מוסיף לדף מקום בתחתית) */
+@media (max-width: 760px) {
+  .za-btn { width: 56px; height: 56px; left: 10px; bottom: calc(var(--za-sheet) + 54px); }
+  .za-btn svg { width: 30px; height: 30px; }
+  body.za-sheet-open .za-btn { display: none; }      /* the strip at the bottom has its own play button: nothing covers the text */
+  .za-hint { left: 10px; bottom: calc(var(--za-sheet) + 118px); width: 150px; }
+  .za-strip { top: auto; bottom: 0; left: 50%; margin-left: -60px; width: 120px; height: 20px; writing-mode: horizontal-tb; border: 1px solid var(--line, #e4e1d8); border-bottom: 0; border-radius: 9px 9px 0 0; }
+  .za-panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 33vh; border-radius: 12px 12px 0 0; border-width: 1px 0 0; box-shadow: 0 -3px 12px rgba(0,0,0,.14);
+    padding: 6px 10px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; align-content: start; }
+  .za-head, .za-player, .za-notice, .za-ver, .za-engine { grid-column: 1 / -1; }
+  .za-tip { display: none; }
+  .za-settings { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+  .za-player { border-top: 0; padding-top: 0; }
+  .za-transport { grid-template-columns: 1fr 40px 1fr; }
+  .za-panel button { min-height: 28px; }
+  .za-panel select.za-select { height: 28px; font-size: 12.5px; }
+}
+@media print { .za-btn, .za-strip, .za-panel, .za-hint, .za-gpage, .za-listen-menu { display: none !important; } }
